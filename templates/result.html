@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Recommendations - Mutual Fund Recommender</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+  <h1>Hi {{ name }}, here are your top fund recommendations!</h1>
+
+  <div class="cards">
+    {% for r in results %}
+    <div class="card">
+      <h3>{{ r.fund_name }}</h3>
+      <p><strong>Category:</strong> {{ r.category }}</p>
+      <p>{{ r.description }}</p>
+      <p><strong>Confidence:</strong> {{ (r.prob * 100) | round(2) }}%</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="chart">
+    <canvas id="probChart"></canvas>
+  </div>
+
+  <p><a href="{{ url_for('index') }}">🔙 Back</a> | <a href="{{ url_for('history') }}">📄 View History</a></p>
+</div>
+
+<script>
+const labels = {{ labels|tojson }};
+const data = {{ probs|tojson }};
+new Chart(document.getElementById('probChart'), {
+  type: 'bar',
+  data: {
+    labels: labels,
+    datasets: [{
+      label: 'Confidence (%)',
+      data: data.map(v => Math.round(v*100)),
+      borderWidth: 1
+    }]
+  },
+  options: { scales: { y: { beginAtZero: true, max: 100 } } }
+});
+</script>
+</body>
+</html>

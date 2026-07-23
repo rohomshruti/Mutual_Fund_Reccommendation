@@ -1,0 +1,15 @@
+body { font-family: 'Segoe UI', Arial, sans-serif; background:#f4f8fb; color:#222; margin:0; padding:20px;}
+.container { max-width:900px; margin:20px auto; background:#fff; padding:22px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06);}
+h1 { margin-top:0; color:#1a73e8; }
+.form { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.form label { grid-column: span 2; font-weight:600; margin-top:6px; }
+.form input, .form select { padding:8px; border:1px solid #ddd; border-radius:6px; }
+.form .btn { grid-column: span 2; padding:10px; border:none; background:#1a73e8; color:#fff; border-radius:8px; cursor:pointer; font-weight:700; }
+.form .btn:hover { opacity:0.95; }
+.small { font-size:13px; color:#555; margin-top:12px; }
+.cards { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+.card { flex:1 1 260px; background:#eaf3ff; padding:12px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.03); }
+.chart { margin-top:20px; max-width:600px; }
+.history { width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; }
+.history th, .history td { border:1px solid #eee; padding:8px; text-align:left; }
+.history th { background:#f0f0f0; }

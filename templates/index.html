@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mutual Fund Recommender</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <h1>💰 Mutual Fund Recommendation System</h1>
+  <p>Enter your details and discover suitable mutual funds.</p>
+
+  <form action="{{ url_for('recommend') }}" method="post" class="form">
+    <label>Name</label>
+    <input name="name" type="text" placeholder="Your name" required>
+
+    <label>Age</label>
+    <input name="age" type="number" min="18" max="100" value="25" required>
+
+    <label>Annual Income (₹)</label>
+    <input name="income" type="number" min="10000" value="300000" required>
+
+    <label>Risk Appetite</label>
+    <select name="risk" required>
+      <option value="Low">Low</option>
+      <option value="Medium" selected>Medium</option>
+      <option value="High">High</option>
+    </select>
+
+    <label>Investment Horizon (years)</label>
+    <input name="horizon" type="number" min="1" max="50" value="5" required>
+
+    <button type="submit" class="btn">Get Recommendations</button>
+  </form>
+
+  <p class="small"><a href="{{ url_for('history') }}">📊 View Recommendation History</a></p>
+</div>
+</body>
+</html>
